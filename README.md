@@ -1,6 +1,18 @@
 # Pulse — service overview
 
-Run **`node server.mjs`** with Node.js 22 and open [localhost:3187](http://127.0.0.1:3187). No install, build, or account required. Run **`node --test`** for the checks.
+Run **`npm start`** (or `node server.mjs`) with Node.js 22 and open [localhost:3187](http://127.0.0.1:3187). No install, build, or account required. Run **`npm test`** for the checks.
+
+## Project structure
+
+| Path | Responsibility |
+| --- | --- |
+| `frontend/` | Dashboard HTML, CSS, chart rendering and filters |
+| `backend/` | HTTP server, API filtering and static file routes |
+| `shared/` | Cleanup, aggregation and trend functions used by Node and the browser |
+| `data/` | Unmodified input JSON |
+| `tests/` | Data handling and HTTP integration tests |
+| `server.mjs` | Local startup script |
+| `index.html` | Redirect from the public GitHub Pages link to the frontend |
 
 ## Morning review
 
@@ -10,9 +22,9 @@ The three cards show recorded demand, the share of requests that failed, and ver
 
 ## How it works
 
-- `server.mjs` serves the page and `GET /api/usage?service=search&from=2026-10-21&to=2026-10-30`. All parameters are optional. Dates are inclusive ISO dates. The response contains filtered rows and full-dataset notes.
-- `usage.mjs` cleans and summarizes the [original dataset](https://hiring.id8devhub.com/datasets/service-usage.json). The browser filters the small result locally. On GitHub Pages, the same cleaning code reads the JSON directly because Pages serves static files.
-- `app.mjs` renders the table and SVG charts for this October snapshot. Rates use total errors divided by total requests. The table shows the last selected day's reported p95, since averaging percentiles would be misleading.
+- `backend/server.mjs` serves the page and `GET /api/usage?service=search&from=2026-10-21&to=2026-10-30`. All parameters are optional. Dates are inclusive ISO dates. The response contains filtered rows and full-dataset notes.
+- `shared/usage.mjs` cleans and summarizes the [original dataset](https://hiring.id8devhub.com/datasets/service-usage.json). The browser filters the small result locally. On GitHub Pages, the same cleaning code reads the JSON directly because Pages serves static files.
+- `frontend/app.mjs` renders the table and SVG charts for this October snapshot. Rates use total errors divided by total requests. The table shows the last selected day's reported p95, since averaging percentiles would be misleading.
 - Compare the last seven days with the preceding seven. Short ranges use two equal windows ending on the final day, dropping the oldest day if necessary. Flag a rise of at least 0.5 percentage points, a provisional review threshold. Skip incomplete comparisons.
 
 ## Data decisions

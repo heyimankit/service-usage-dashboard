@@ -1,0 +1,8 @@
+{
+  "name": "service-usage-dashboard",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

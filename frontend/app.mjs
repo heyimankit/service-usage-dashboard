@@ -1,4 +1,4 @@
-import {clean, summarize, trend} from './usage.mjs'
+import {clean, summarize, trend} from '../shared/usage.mjs'
 
 const $ = selector => document.querySelector(selector)
 const number = n => n.toLocaleString('en-US')
@@ -17,7 +17,7 @@ let rows, dates, daily, services
 
 async function start() {
   const hosted = location.hostname.endsWith('.github.io')
-  const response = await fetch(hosted ? 'service-usage.json' : 'api/usage')
+  const response = await fetch(hosted ? new URL('../data/service-usage.json', import.meta.url) : '/api/usage')
   if (!response.ok) throw new Error('Usage unavailable')
   const result = await response.json()
   const data = hosted ? clean(result) : result

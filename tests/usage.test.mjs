@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {clean, summarize, trend} from './usage.mjs'
-const source = JSON.parse(readFileSync(new URL('service-usage.json',import.meta.url)))
+import {clean, summarize, trend} from '../shared/usage.mjs'
+const source = JSON.parse(readFileSync(new URL('../data/service-usage.json',import.meta.url)))
 const {rows, notes} = clean(source)
 const dates = [...new Set(rows.map(r=>r.date))]
 
